@@ -1,0 +1,13 @@
+node_modules/
+.npm-cache/
+dist/
+out/
+public/sensing/
+posture-engine/worker.bundle.js
+posture-engine/fixture-results.json
+posture-engine/held-out-synthetic-results.json
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example

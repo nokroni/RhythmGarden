@@ -1,0 +1,51 @@
+{
+  "name": "rhythmgarden",
+  "version": "1.0.6",
+  "description": "A private pixel garden companion for work and rest.",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "prepare:sensing": "node scripts/prepare-sensing.mjs",
+    "predev": "npm run prepare:sensing",
+    "predesktop": "npm run prepare:sensing",
+    "prebuild": "npm run prepare:sensing",
+    "dev": "vite --host 127.0.0.1",
+    "desktop": "node scripts/desktop.mjs",
+    "build": "tsc --noEmit && vite build",
+    "start": "electron .",
+    "release:prepare": "node scripts/fetch-release-model.mjs && npm run build:worker --prefix posture-engine && npm run build",
+    "package:windows": "npm run release:prepare && electron-forge make --platform=win32 --arch=x64",
+    "package:mac": "npm run release:prepare && electron-forge make --platform=darwin"
+  },
+  "keywords": [],
+  "author": "RhythmGarden",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@fontsource/dm-sans": "^5.3.0",
+    "@fontsource/press-start-2p": "^5.3.0",
+    "electron-squirrel-startup": "^1.0.1",
+    "lucide-react": "^1.64.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@electron-forge/cli": "^8.0.1",
+    "@electron-forge/maker-dmg": "^8.0.1",
+    "@electron-forge/maker-squirrel": "^8.0.1",
+    "@electron-forge/maker-zip": "^8.0.1",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "concurrently": "^10.0.6",
+    "electron": "^45.1.0",
+    "electron-winstaller": "^5.4.4",
+    "opentype.js": "^2.0.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.5",
+    "wait-on": "^9.5.1"
+  },
+  "productName": "RhythmGarden",
+  "config": {
+    "forge": "./forge.config.cjs"
+  }
+}

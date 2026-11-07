@@ -1,0 +1,38 @@
+{
+  "pose_landmarker_lite.task": {
+    "source": "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",
+    "bytes": 5777746,
+    "sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a"
+  },
+  "pose_landmarker_full.task": {
+    "source": "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task",
+    "bytes": 9398198,
+    "sha256": "5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1"
+  },
+  "desk-photo.jpg": {
+    "source": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Woman_sitting_in_her_workspace_and_typing_on_laptop.jpg",
+    "bytes": 9347809,
+    "sha256": "bf0fb3cfaac45943dfee5676eab9e77d3e12c5917cb0cd24e7e6ef875c4cf64f"
+  },
+  "movenet-thunder-v4.tar.gz": {
+    "source": "https://www.kaggle.com/api/v1/models/google/movenet/tfJs/singlepose-thunder/4/download",
+    "bytes": 11599609,
+    "sha256": "9ab8399bc82cd3c5cc0b61ea3b397512b73dde920590ac869872637eff97e522"
+  },
+  "movenet-thunder-v4/group1-shard1of3.bin": {
+    "bytes": 4194304,
+    "sha256": "58dd47fd600a4849c342ce14e2ec32102744ca3d5f7fd9e6888d284f7f922cba"
+  },
+  "movenet-thunder-v4/group1-shard2of3.bin": {
+    "bytes": 4194304,
+    "sha256": "08da980bc00886854f29b49b9c14528cd41626c0498c67b450de394713f1d0bc"
+  },
+  "movenet-thunder-v4/group1-shard3of3.bin": {
+    "bytes": 4088504,
+    "sha256": "c1c6b712e33456aa95aa556b6425528d04fe8730ce9b92de38ec58e947fede34"
+  },
+  "movenet-thunder-v4/model.json": {
+    "bytes": 168151,
+    "sha256": "957721af760b24a1abc93ce5d42caf0cb7795723ab873d3791f5f42f5cb8c7ca"
+  }
+}
