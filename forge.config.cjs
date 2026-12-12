@@ -20,6 +20,7 @@ if (signing && (!process.env.APPLE_ID || !process.env.APPLE_APP_SPECIFIC_PASSWOR
 module.exports = {
   packagerConfig: {
     asar: true,
+    extraResource: [path.resolve(__dirname, 'build-resources/THIRD-PARTY-NOTICES.txt')],
     // An optional local Electron distribution lets an offline machine package the app.
     ...(process.env.RG_ELECTRON_ZIP_DIR ? {electronZipDir: path.resolve(process.env.RG_ELECTRON_ZIP_DIR)} : {}),
     executableName: 'RhythmGarden',
@@ -32,7 +33,19 @@ module.exports = {
     ...(signing ? {osxSign: {optionsForFile: () => ({entitlements: path.resolve(__dirname,'build-resources/entitlements.mac.plist'), hardenedRuntime: true})}, osxNotarize: {appleId: process.env.APPLE_ID, appleIdPassword: process.env.APPLE_APP_SPECIFIC_PASSWORD, teamId: process.env.APPLE_TEAM_ID}} : {}),
   },
   makers: [
-    {name:'@electron-forge/maker-squirrel', config:{name:'RhythmGarden', setupExe:'RhythmGarden-Setup.exe', setupIcon:path.resolve(__dirname,'build-resources/rhythmgarden.ico'), ...(process.env.RG_WIN_CERTIFICATE_FILE ? {certificateFile:process.env.RG_WIN_CERTIFICATE_FILE, certificatePassword:process.env.RG_WIN_CERTIFICATE_PASSWORD} : {})}},
+    {name:'@electron-forge/maker-squirrel', config:{
+      name:'RhythmGarden',
+      setupExe:'RhythmGarden-Setup.exe',
+      setupIcon:path.resolve(__dirname,'build-resources/rhythmgarden.ico'),
+      // The default NuGet template skips these two Electron distribution files.
+      additionalFiles:['LICENSES.chromium.html','version'].map(src=>({
+        src, target:'lib\\net45\\'+src,
+      })),
+      ...(process.env.RG_WIN_CERTIFICATE_FILE ? {
+        certificateFile:process.env.RG_WIN_CERTIFICATE_FILE,
+        certificatePassword:process.env.RG_WIN_CERTIFICATE_PASSWORD,
+      } : {}),
+    }},
     {name:'@electron-forge/maker-zip', platforms:['darwin']},
     {name:'@electron-forge/maker-dmg', config:{name:'RhythmGarden'}},
   ],
