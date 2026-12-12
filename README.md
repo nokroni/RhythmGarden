@@ -4,7 +4,9 @@ RhythmGarden is a desktop companion for work and breaks. A private flower reflec
 
 ## Try the revised companion on Windows
 
-Use the x64 installer supplied with this copy, or extract the entire portable ZIP and open `RhythmGarden.exe`. The local build is unsigned. Close a running copy of RhythmGarden before switching versions. Check that the file version is 1.1.0. An earlier release on GitHub may still show the old controls.
+[Windows x64 installer](https://github.com/nokroni/RhythmGarden/releases/download/v1.1.0/RhythmGarden-Setup-1.1.0.exe) · [Portable ZIP](https://github.com/nokroni/RhythmGarden/releases/download/v1.1.0/RhythmGarden-1.1.0-win-x64.zip) · [Release notes and checksums](https://github.com/nokroni/RhythmGarden/releases/tag/v1.1.0)
+
+Close any running copy before switching versions. Run the installer or extract the entire portable ZIP and open `RhythmGarden.exe`. Both Windows builds are unsigned, so Windows may display a warning.
 
 Choose **Try a sample session** on the welcome screen to start with a simulated camera and a sample friend named Alex. This option never needs the computer’s camera. A returning user with an unfinished session can open **Session controls** to finish and archive their work before starting another session.
 
