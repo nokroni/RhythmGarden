@@ -1,6 +1,6 @@
 {
   "name": "rhythmgarden",
-  "version": "1.0.6",
+  "version": "1.1.0",
   "description": "A private pixel garden companion for work and rest.",
   "main": "electron/main.cjs",
   "scripts": {
@@ -11,6 +11,8 @@
     "dev": "vite --host 127.0.0.1",
     "desktop": "node scripts/desktop.mjs",
     "build": "tsc --noEmit && vite build",
+    "test": "node tests/source-history-recovery.cjs && node tests/source-controls-placement.cjs && node tests/source-tracking-quality.cjs && npm test --prefix posture-engine",
+    "test:desktop": "node tests/desktop-session.cjs",
     "start": "electron .",
     "release:prepare": "node scripts/fetch-release-model.mjs && npm run build:worker --prefix posture-engine && npm run build",
     "package:windows": "npm run release:prepare && electron-forge make --platform=win32 --arch=x64",

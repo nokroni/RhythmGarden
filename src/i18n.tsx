@@ -2,6 +2,43 @@ import React from 'react';
 export type Language = 'en'|'ja'|'zh';
 type Pair = [string,string];
 const words:Record<string,Pair> = {
+ 'Member':['メンバー','成员'], 'Invited you':['招待者','邀请了你'],
+ 'Your flower keeps its last observation while the camera is off.':['カメラがオフの間は直前の花の姿を保ちます。','相机关闭时，花朵会保持最后一次记录的状态。'],
+ 'Try a sample session':['サンプルを試す','体验示例会话'],
+ 'Simulated camera and friends':['カメラも友達もシミュレーションです','模拟相机和好友'],
+ 'Sample':['サンプル','示例'], 'Sample session':['サンプルセッション','示例会话'],
+ 'Session controls':['セッション操作','会话控制'], 'Hide controls':['操作を隠す','收起控制'],
+ 'On break':['休憩中','休息中'], 'Resume work':['作業に戻る','恢复工作'],
+ 'Resume work?':['作業に戻りますか？','恢复工作？'],
+ 'Camera off · Observations paused':['カメラオフ · 観察を一時停止中','相机关闭 · 观察暂停'],
+ 'Camera off · Tracking paused':['カメラオフ · 記録停止中','相机关闭 · 追踪暂停'],
+ 'Simulated camera on':['デモカメラ オン','模拟相机开启'],
+ 'Camera observations paused':['カメラ観察を一時停止中','相机观察已暂停'],
+ 'Pet sharing':['ペットの共有','宠物分享'], 'Visible to friends':['友達に公開中','好友可见'],
+ 'Hide pet status':['ペットの状態を隠す','隐藏宠物状态'],
+ 'Garden & friends':['庭と友達','花园和好友'], 'Back to companion':['相棒に戻る','返回伙伴窗口'],
+ 'Back to garden':['庭に戻る','返回花园'], 'Back to camera choice':['カメラの選択に戻る','返回相机选择'],
+ 'Your camera is off. You can keep it off and get back to work.':['カメラはオフです。このまま作業を再開できます。','相机已关闭。你可以保持关闭并继续工作。'],
+ 'Restarting observations?':['観察を再開しますか？','要重新开始观察吗？'],
+ 'If you moved during your break, set a new reference so your flower follows your current position.':['休憩中に位置が変わったら、今の姿勢に合わせて花の基準を設定し直してください。','如果休息时移动了位置，请重新设定基准，让花朵跟随你现在的姿势。'],
+ 'This sample uses a simulated camera.':['このサンプルは仮想のカメラを使います。','此示例使用模拟相机。'],
+ 'Recalibrating turns on the camera for a private preview.':['再設定するとカメラがオンになり、自分だけにプレビューが表示されます。','重新校准时会开启相机，仅你可以看到预览。'],
+ 'Resume with camera off':['カメラをオフのまま再開','保持相机关闭并恢复工作'],
+ 'Recalibrate & resume':['基準を再設定して再開','重新校准并恢复工作'],
+ 'Use this posture & resume':['この姿勢で再開','使用此姿势并恢复工作'],
+ 'Set your posture reference':['姿勢の基準を設定','设置姿势基准'],
+ 'Sit comfortably and set a new reference before resuming.':['楽に座って再開前に基準を設定してください。','请舒适地坐好，在恢复工作前设置新基准。'],
+ 'Waiting for permission…':['許可を待っています…','正在等待授权…'],
+ 'Only your work or break status is visible in this garden.':['この庭では作業中か休憩中かだけが表示されます。','花园内仅显示你在工作或休息。'],
+ 'Your pet status is hidden from friends.':['ペットの状態は友達に非公開です。','好友无法看到你的宠物状态。'],
+ 'You are working alone. Your pet status stays private.':['ひとりで作業中です。ペットの状態は非公開です。','你正在独自工作。宠物状态仅自己可见。'],
+ 'Only work or break status. Sharing is simulated.':['作業中か休憩中かだけを共有するデモです。','仅模拟分享工作或休息状态。'],
+ 'Your private flower':['自分だけの花','你的私人花朵'], 'Only you can see your observations.':['観察結果は自分だけに表示されます。','只有你可以查看观察记录。'],
+ 'Sharing is simulated on this device.':['この端末内で共有をシミュレートします。','仅在此设备模拟分享。'],
+ 'Friends’ status':['友達の状態','好友状态'], 'Sample settings':['サンプルの設定','示例设置'],
+ 'Show sample controls':['サンプル操作を表示','显示示例控制'],
+ 'This saves your flower privately. A new session starts a new flower.':['花は非公開で保存されます。新しいセッションでは別の花が育ちます。','花朵会私密保存。新会话会培育新的花朵。'],
+ 'Companion garden. Enter opens controls. Arrow keys move the window.':['相棒の庭。Enterで操作を表示し、矢印キーで移動します。','伙伴花园。回车键打开控制面板，方向键移动窗口。'],
  'Calibration complete. Ready to start your session.':['基準の設定が完了しました。セッションを始められます。','校准完成，可以开始会话了。'], 'Calibration complete. Tracking is ready.':['基準の設定が完了しました。追跡を再開できます。','校准完成，追踪已准备就绪。'],
  'Change language':['言語を変更','切换语言'], 'Allow other apps to cover this window':['他のウィンドウの背面に表示できるようにする','允许其他窗口遮挡此窗口'], 'Keep this window above other apps':['このウィンドウを常に最前面に表示','将此窗口保持在最前面'],
  'Starting RhythmGarden':['RhythmGarden を起動中','正在启动 RhythmGarden'], 'Starting…':['起動中…','正在启动…'],
@@ -98,7 +135,7 @@ export function localize(node:React.ReactNode,lang:Language,localizedComponents:
  if(!React.isValidElement<Record<string,unknown>>(node))return node;
  const props:Record<string,unknown>={};
  if(node.props['data-no-translate'])return node;
- for(const key of ['aria-label','title','placeholder','sub'])if(typeof node.props[key]==='string')props[key]=translate(node.props[key] as string,lang);
+ for(const key of ['aria-label','title','placeholder','sub','backLabel'])if(typeof node.props[key]==='string')props[key]=translate(node.props[key] as string,lang);
  if(localizedComponents.includes(node.type as React.ElementType))props.locale=lang;
  if(node.props.children!==undefined)props.children=React.Children.map(node.props.children as React.ReactNode,child=>localize(child,lang,localizedComponents));
  return React.cloneElement(node,props);

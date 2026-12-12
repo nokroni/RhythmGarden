@@ -20,6 +20,8 @@ if (signing && (!process.env.APPLE_ID || !process.env.APPLE_APP_SPECIFIC_PASSWOR
 module.exports = {
   packagerConfig: {
     asar: true,
+    // An optional local Electron distribution lets an offline machine package the app.
+    ...(process.env.RG_ELECTRON_ZIP_DIR ? {electronZipDir: path.resolve(process.env.RG_ELECTRON_ZIP_DIR)} : {}),
     executableName: 'RhythmGarden',
     icon: path.resolve(__dirname, 'build-resources/rhythmgarden'),
     appBundleId: 'org.rhythmgarden.desktop',

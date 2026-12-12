@@ -1,6 +1,6 @@
 // Calculate two nonoverlapping windows inside one display work area.
 function nearbyPlacement(b, area) {
-  const gap=6, w=Math.min(260,area.width), h=Math.min(420,area.height);
+  const gap=6, w=Math.min(286,area.width), h=Math.min(480,area.height);
   const candidates=[{x:b.x+b.width+gap,y:b.y},{x:b.x-w-gap,y:b.y},{x:b.x,y:b.y+b.height+gap},{x:b.x,y:b.y-h-gap}];
   for(const c of candidates){
     const x=Math.max(area.x,Math.min(c.x,area.x+area.width-w));
@@ -12,7 +12,7 @@ function nearbyPlacement(b, area) {
   if(area.width < 3 && area.height < 3) throw new Error('Display work area is too small for two windows');
   if(area.width>=area.height && area.width>=3){
     const g=Math.min(gap,Math.max(0,area.width-2));
-    const cw=Math.min(260,Math.max(1,Math.floor((area.width-g)/2)));
+    const cw=Math.min(286,Math.max(1,Math.floor((area.width-g)/2)));
     const gw=area.width-g-cw;
     const left=b.x+b.width/2 < area.x+area.width/2;
     const size=Math.max(1,Math.min(b.width,b.height,gw,area.height));
@@ -21,7 +21,7 @@ function nearbyPlacement(b, area) {
     return {garden,controls,adjusted:true};
   }
   const g=Math.min(gap,Math.max(0,area.height-2));
-  const ch=Math.min(420,Math.max(1,Math.floor((area.height-g)/2)));
+  const ch=Math.min(480,Math.max(1,Math.floor((area.height-g)/2)));
   const gh=area.height-g-ch;
   const top=b.y+b.height/2 < area.y+area.height/2;
   const size=Math.max(1,Math.min(b.width,b.height,area.width,gh));
